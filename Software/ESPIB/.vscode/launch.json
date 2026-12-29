@@ -1,0 +1,13 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    // ---------------------------------------------------------------------------
+    // ESP32 hardware debugging (ESP-IDF extension, OpenOCD/JTAG).
+    // ---------------------------------------------------------------------------
+    {
+      "type": "gdbtarget",
+      "request": "attach",
+      "name": "Eclipse CDT GDB Adapter"
+    }
+  ]
+}

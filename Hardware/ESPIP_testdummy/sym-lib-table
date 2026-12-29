@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+
+  (lib (name "ESPIP_testdummy") (type "KiCad") (uri "${KIPRJMOD}/lib/ESPIP_testdummy.kicad_sym") (options "") (descr "")))

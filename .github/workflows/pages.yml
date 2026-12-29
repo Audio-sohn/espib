@@ -1,0 +1,32 @@
+name: Pages
+
+# Started by the release job, or by hand after a change of the page
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Get the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download --pattern espib-firmware.zip
+      - run: web/build.sh espib-firmware.zip
+      - uses: actions/configure-pages@v6
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: web/_site
+      - id: deploy
+        uses: actions/deploy-pages@v5

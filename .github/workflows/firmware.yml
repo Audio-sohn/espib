@@ -1,0 +1,49 @@
+name: Firmware
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Test the installer page
+        working-directory: web
+        run: npm test
+      - name: Build
+        env:
+          VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+        run: |
+          docker run --rm -v "$PWD:/project" -w /project/Software/ESPIB espressif/idf:v6.1 \
+            idf.py -DPROJECT_VER="${VERSION:0:31}" build
+          python3 tools/release/pack.py Software/ESPIB/build "$VERSION" espib-firmware.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: firmware
+          path: espib-firmware.zip
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: firmware
+      - run: gh release create "$TAG" espib-firmware.zip --verify-tag --generate-notes
+      # A tag may not deploy to GitHub Pages, so the page is updated from main
+      - run: gh workflow run pages.yml --ref main

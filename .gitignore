@@ -1,0 +1,43 @@
+# backups & autosave
+*-backups/
+.history/
+*.bak
+*-bak
+*.kicad_pcb-bak
+*.kicad_sch-bak
+_autosave-*
+*.lck
+~*.lck
+
+# caches / local state
+fp-info-cache
+*.kicad_prl
+
+# generated outputs
+*.net
+*.xml
+*.drl
+*.gbr
+*.gbrjob
+*.pos
+*.rpt
+*.ibom.html
+#*.step
+*.stp
+*.wrl
+gerbers/
+jlcpcb/
+production/
+fab/
+
+# freerouting round-trip
+*.dsn
+*.ses
+
+# other people's documents and CAD data, may be kept locally but not published
+/docs/VXI-11/
+/Hardware/3dmodels/gpib-straight*
+/Hardware/3dmodels/espib-assembly.FCStd
+
+# local settings
+.mcp.json

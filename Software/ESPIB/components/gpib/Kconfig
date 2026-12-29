@@ -1,0 +1,26 @@
+menu "GPIB"
+
+    config GPIB_UART_BACKEND
+        bool "Use the console in place of the bus"
+        default n
+        help
+            For tests without an instrument: data sent to the bus appears on
+            the console, and what is typed there is received from the bus. Log
+            output is mixed in.
+
+    config GPIB_OWN_ADDRESS
+        int "GPIB address of the bridge"
+        range 0 30
+        default 0
+        help
+            No instrument on the bus may use this address.
+
+    config GPIB_LINE_TEST
+        bool "Command to drive single lines"
+        depends on !GPIB_UART_BACKEND
+        default n
+        help
+            Adds ++lines to the terminal, needed by tools/bench/bench.py. It
+            can disturb every device on the bus.
+
+endmenu

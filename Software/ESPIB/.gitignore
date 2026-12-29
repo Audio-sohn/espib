@@ -1,0 +1,7 @@
+build/
+sdkconfig
+sdkconfig.old
+sdkconfig.local
+managed_components/
+.vscode/*
+!.vscode/launch.json

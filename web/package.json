@@ -1,0 +1,11 @@
+{
+  "name": "espib-web-flasher",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "esp-web-tools": "10.5.2"
+  }
+}

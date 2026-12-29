@@ -1,0 +1,12 @@
+menu "Terminal"
+
+    config TERMINAL_UART
+        bool "Terminal on the console UART instead of USB"
+        depends on !GPIB_UART_BACKEND
+        default n
+        help
+            For boards whose USB port is connected to a UART bridge. There is
+            no flow control: the bus must be faster than the serial port. Log
+            output is off unless ++log 1 is set.
+
+endmenu

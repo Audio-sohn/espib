@@ -1,0 +1,12 @@
+# Smallest common module. Works on modules with more flash too, the rest stays unused.
+CONFIG_IDF_TARGET="esp32s3"
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+
+# RPC server: 8 clients with core, abort and interrupt channel plus listeners
+CONFIG_LWIP_MAX_SOCKETS=32
+CONFIG_LWIP_MAX_ACTIVE_TCP=32
+# Accept queue: more simultaneous connects are delayed until the client retries
+CONFIG_LWIP_TCP_ACCEPTMBOX_SIZE=16
+
+# 1 ms tick: waiting on the bus and lock hand-over
+CONFIG_FREERTOS_HZ=1000

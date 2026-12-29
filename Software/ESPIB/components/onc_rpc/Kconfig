@@ -1,0 +1,36 @@
+menu "ONC RPC"
+
+    config ONC_RPC_MAX_WORKERS
+        int "Maximum number of connections with blocking handlers"
+        range 1 16
+        default 8
+        help
+            Each connection has its own task and two record buffers, about
+            4 KB plus twice the record size of internal RAM.
+            Further connections are closed immediately.
+
+    config ONC_RPC_MAX_NET_CONNECTIONS
+        int "Maximum number of connections served by the net task"
+        range 1 24
+        default 12
+        help
+            Connections with short, non-blocking handlers, for example
+            portmapper and VXI-11 abort channel.
+
+    config ONC_RPC_RECORD_SIZE
+        int "Maximum size of an RPC message in bytes"
+        range 2048 65536
+        default 3072
+        help
+            Payload plus RPC header, up to 800 bytes of authentication data
+            and procedure arguments. Must be a multiple of 4.
+
+    config ONC_RPC_MAX_FRAGMENTS
+        int "Maximum number of fragments per RPC record"
+        range 1 256
+        default 16
+        help
+            Records arriving over TCP may be split into several fragments.
+            A connection that exceeds this limit is closed.
+
+endmenu

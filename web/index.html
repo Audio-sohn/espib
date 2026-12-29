@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ESPIB installer</title>
+<meta name="description" content="Install the ESPIB GPIB bridge firmware on an ESP32-S3 from the browser">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="esp-web-tools/install-button.js"></script>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <h1><img src="logo.svg" alt="ESPIB" width="400" height="130"></h1>
+  <p>Puts test equipment with a GPIB port on Wi-Fi and USB, for the price of an ESP32-S3 board. Install the firmware here, in the browser.</p>
+  <div class="scene">
+    <svg viewBox="0 0 960 260" role="img" aria-label="A computer sends the query VAL1? over Wi-Fi to the ESP32-S3, which passes it on to the instrument on the eight data lines of the GPIB bus. The reading 4.998 comes back the same way.">
+      <g class="waves">
+        <path class="tx" d="M188 120a14 14 0 0 1 0 20M198 111a27 27 0 0 1 0 38M208 102a40 40 0 0 1 0 56"/>
+        <path class="rx" d="M322 120a14 14 0 0 0 0 20M312 111a27 27 0 0 0 0 38M302 102a40 40 0 0 0 0 56"/>
+      </g>
+      <g class="packet query"><rect x="92" y="116" width="66" height="28" rx="5"/><text x="125" y="135">VAL1?</text></g>
+      <g class="packet reply"><rect x="372" y="116" width="66" height="28" rx="5"/><text x="405" y="135">4.998</text></g>
+
+      <path class="bus" d="M500 81H780M500 95H780M500 109H780M500 123H780M500 137H780M500 151H780M500 165H780M500 179H780"/>
+      <path class="resistor" d="M540 81h18M540 95h18M540 109h18M540 123h18M540 137h18M540 151h18M540 165h18M540 179h18"/>
+      <path class="terminal" d="M538 81h4M556 81h4M538 95h4M556 95h4M538 109h4M556 109h4M538 123h4M556 123h4M538 137h4M556 137h4M538 151h4M556 151h4M538 165h4M556 165h4M538 179h4M556 179h4"/>
+      <!-- One column per character, DIO1 at the top, gold = 1 -->
+      <g class="bits query"><path class="zero" d="M489 81h0M489 123h0M489 151h0M489 179h0M473 95h0M473 109h0M473 123h0M473 137h0M473 151h0M473 179h0M457 81h0M457 95h0M457 137h0M457 151h0M457 179h0M441 95h0M441 109h0M441 123h0M441 165h0M441 179h0M425 165h0M425 179h0"/><path class="one" d="M489 95h0M489 109h0M489 137h0M489 165h0M473 81h0M473 165h0M457 109h0M457 123h0M457 165h0M441 81h0M441 137h0M441 151h0M425 81h0M425 95h0M425 109h0M425 123h0M425 137h0M425 151h0"/></g>
+      <g class="bits reply"><path class="zero" d="M775 81h0M775 95h0M775 123h0M775 165h0M775 179h0M791 81h0M791 137h0M791 165h0M791 179h0M807 95h0M807 109h0M807 165h0M807 179h0M823 95h0M823 109h0M823 165h0M823 179h0M839 81h0M839 95h0M839 109h0M839 165h0M839 179h0"/><path class="one" d="M775 109h0M775 137h0M775 151h0M791 95h0M791 109h0M791 123h0M791 151h0M807 81h0M807 123h0M807 137h0M807 151h0M823 81h0M823 123h0M823 137h0M823 151h0M839 123h0M839 137h0M839 151h0"/></g>
+
+      <g class="laptop">
+        <rect x="24" y="72" width="146" height="100" rx="7"/>
+        <path d="M10 180H184L176 190H18Z"/>
+        <text x="36" y="98">query("VAL1?")</text>
+        <text x="36" y="120" class="result">4.998</text>
+        <path class="cursor" d="M36 150h8"/>
+      </g>
+
+      <g class="board">
+        <rect class="pcb" x="340" y="58" width="164" height="144" rx="5"/>
+        <path class="pads" d="M352 68h0M366 68h0M380 68h0M394 68h0M408 68h0M422 68h0M436 68h0M450 68h0M464 68h0M478 68h0M492 68h0M352 192h0M366 192h0M380 192h0M394 192h0M408 192h0M422 192h0M436 192h0M450 192h0M464 192h0M478 192h0M492 192h0"/>
+        <path class="antenna" d="M352 158V102h9v44h9V102h9v44h9V102"/>
+        <rect class="can" x="396" y="92" width="82" height="76" rx="3"/>
+        <text x="437" y="127">ESP32</text><text x="437" y="145">S3</text>
+        <circle class="led" cx="491" cy="130" r="5"/>
+      </g>
+
+      <g class="connector">
+        <path class="flange" d="M632 66L648 26Q655 14 662 26L686 66V194L662 234Q655 246 648 234L632 194Z"/>
+        <circle cx="655" cy="38" r="6"/><circle cx="655" cy="222" r="6"/>
+        <path class="shell" d="M630 68Q630 58 640 60L672 66Q680 68 680 76V184Q680 192 672 194L640 200Q630 202 630 192Z"/>
+        <path class="contacts" d="M640 77.2h8M640 86.8h8M640 96.4h8M640 106.0h8M640 115.6h8M640 125.2h8M640 134.8h8M640 144.4h8M640 154.0h8M640 163.6h8M640 173.2h8M640 182.8h8M662 77.2h8M662 86.8h8M662 96.4h8M662 106.0h8M662 115.6h8M662 125.2h8M662 134.8h8M662 144.4h8M662 154.0h8M662 163.6h8M662 173.2h8M662 182.8h8"/>
+      </g>
+
+      <g class="instrument">
+        <path d="M782 192v8M920 192v8"/>
+        <rect x="764" y="66" width="176" height="126" rx="6"/>
+        <rect class="display" x="778" y="80" width="148" height="50" rx="3"/>
+        <text x="916" y="113" class="idle">-.--- V</text>
+        <text x="916" y="113" class="value">4.998 V</text>
+        <path class="keys" d="M784 150h14M808 150h14M832 150h14M856 150h14M784 170h14M808 170h14M832 170h14M856 170h14"/>
+        <circle cx="902" cy="150" r="6"/><circle cx="902" cy="172" r="6"/>
+      </g>
+
+      <g class="labels">
+        <text x="97" y="256">PyVISA</text><text x="255" y="256">Wi-Fi</text><text x="422" y="256">ESPIB</text><text x="655" y="256">GPIB</text><text x="852" y="256">Instrument</text>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section>
+    <h2>Plug in the board</h2>
+    <p>You need an <b>ESP32-S3 DevKitC</b> with 4 MB flash or more. Unplug the instrument for now.</p>
+    <div class="hint">
+      <p><b>Use the native USB port of the ESP32-S3.</b> Most boards have two ports: take the one labelled <b>USB</b>, not <b>UART</b> or <b>COM</b>. Wi-Fi setup and the USB terminal only work there.</p>
+      <p>No labels? In the browser's port list the right one is called <i>USB JTAG/serial debug unit</i>. Names like CP210x, CH34x or <i>USB Single Serial</i> belong to the other port.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Install the firmware</h2>
+    <p>Current release: <b id="release">…</b></p>
+    <esp-web-install-button manifest="firmware/manifest.json">
+      <button slot="activate">Install</button>
+      <p slot="unsupported" class="bad">This browser has no Web Serial. Use a current Chrome, Edge or Firefox on a computer.</p>
+      <p slot="not-allowed" class="bad">This page only works over HTTPS.</p>
+    </esp-web-install-button>
+    <p>For an update, leave <i>Erase device</i> unchecked to keep the Wi-Fi settings.</p>
+    <details>
+      <summary>It does not connect</summary>
+      <ul>
+        <li>Hold <b>BOOT</b>, press <b>RESET</b> briefly, release BOOT and try again. Press RESET after the installation.</li>
+        <li>Use a USB cable with data lines, and close other programs that use the port.</li>
+        <li>On Linux your user needs access to the port, usually with the group <code>dialout</code>.</li>
+      </ul>
+    </details>
+  </section>
+
+  <section id="wifi">
+    <h2>Set up Wi-Fi</h2>
+    <p>Optional, the bridge also works over USB alone. Close the installer first. The password goes straight to the board over USB and is stored there unencrypted.</p>
+    <p><button id="connect" type="button">Connect to the bridge</button> <span id="version"></span></p>
+    <form id="form" hidden>
+      <label>Network
+        <input id="ssid" list="networks" autocomplete="off" required>
+        <datalist id="networks"></datalist>
+      </label>
+      <label>Password
+        <input id="password" type="password" autocomplete="off">
+      </label>
+      <label class="check"><input id="show" type="checkbox"> Show password</label>
+      <p><button type="submit">Save and connect</button> <button id="scan" type="button" class="quiet">Search again</button></p>
+    </form>
+    <p id="status" role="status"></p>
+  </section>
+
+  <section>
+    <h2>Use it</h2>
+    <p>Unplug the board, connect it to the instrument and power it again. Then, with <code>pip install pyvisa pyvisa-py</code>:</p>
+    <label class="check">GPIB address of the instrument <input id="pad" type="number" min="1" max="30" value="5"></label>
+    <pre><code id="snippet"></code></pre>
+    <p>Older instruments do not know <code>*IDN?</code>, use a command from their manual. Everything else, including the USB terminal, is in the <a href="https://github.com/Audio-sohn/espib#usage">README</a>.</p>
+    <p class="note">The board connects 3.3 V pins to a 5 V bus through resistors. Use one instrument and a cable shorter than 1 m, at your own risk. There is no authentication: only use it in a trusted network.</p>
+  </section>
+</main>
+
+<footer><a href="https://github.com/Audio-sohn/espib">Schematics, board and source code</a></footer>
+</body>
+</html>

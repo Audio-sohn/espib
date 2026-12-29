@@ -1,0 +1,11 @@
+menu "VXI-11"
+
+    config VXI11_MAX_LINKS
+        int "Maximum number of links"
+        range 14 256
+        default 112
+        help
+            Shared by all connections. VXI-11.2 requires 14 links per
+            connection, so use 14 times ONC_RPC_MAX_WORKERS.
+
+endmenu
