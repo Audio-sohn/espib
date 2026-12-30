@@ -1,0 +1,5 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "ESPIB") (type "KiCad") (uri "${KIPRJMOD}/lib/ESPIB.pretty") (options "") (descr ""))
+
+  (lib (name "adsn_specials") (type "KiCad") (uri "${KIPRJMOD}/lib/adsn_specials.pretty") (options "") (descr "")))
