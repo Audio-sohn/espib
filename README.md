@@ -2,6 +2,8 @@
 
 Minimal, dirt-cheap GPIB (IEEE-488) to network and USB bridge. An ESP32-S3 with its bus lines wired straight to GPIOs through series resistors, speaking VXI-11.2 so that PyVISA and other VISA clients can use it. The USB port works like a Prologix GPIB-USB adapter.
 
+![3D model of the assembled ESPIB: ESP32-S3 DevKit on top, GPIB plug on the back](docs/espib-assembly.png)
+
 **Goal:** automate legacy test equipment (Keithley, HP, Tek, ...) for the price of a dev board.
 
 > **Status:** work in progress. The PCB, the pinout and VXI-11 with PyVISA over Wi-Fi are tested. Writing, reading, serial poll, clear, trigger, abort, SRQ, direct bus control and the USB terminal work on a real instrument. See the [roadmap](Software/ESPIB/components/onc_rpc/ESP32_ONC_RPC_Roadmap.md).
@@ -33,7 +35,7 @@ Minimal, dirt-cheap GPIB (IEEE-488) to network and USB bridge. An ESP32-S3 with 
 | 16 | Series resistors 100 Ω | cents |
 | 1 | IEEE-488 connector (Centronics 24p) | 0–10 € |
 
-The KiCad project is in `Hardware/ESPIB`. `Hardware/ESPIP_testdummy` is a test board with bus termination and test points for a logic analyzer. The 3D model of the GPIB connector is not included, so KiCad shows the board without it. A printable case is in `Hardware/3dmodels/case`.
+The KiCad project is in `Hardware/ESPIB`. [`Hardware/ESPIB_millable`](Hardware/ESPIB_millable) is a single-layer version that you can mill at home. `Hardware/ESPIP_testdummy` is a test board with bus termination and test points for a logic analyzer. The 3D model of the GPIB connector is not included, so KiCad shows the board without it. A printable case is in `Hardware/3dmodels/case`.
 
 ### Electrical approach (read this)
 
