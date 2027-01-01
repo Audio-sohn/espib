@@ -14,8 +14,10 @@
 #include <stdbool.h>
 #include <stdint.h>
 #include "esp_err.h"
+#include "sdkconfig.h"
 
 /* Pin mapping according to Hardware/espib_gpio_gpib_mapping.md */
+#if CONFIG_IDF_TARGET_ESP32S3
 #define GPIB_PIN_DIO1  4
 #define GPIB_PIN_DIO2  5
 #define GPIB_PIN_DIO3  6
@@ -32,6 +34,27 @@
 #define GPIB_PIN_SRQ   9
 #define GPIB_PIN_IFC   8
 #define GPIB_PIN_REN   21
+#elif CONFIG_IDF_TARGET_ESP32
+/* Unusable: 6-11 (flash), 34-39 (input only). Avoided: 0, 2, 12, 15 (sampled at boot) */
+#define GPIB_PIN_DIO1  4
+#define GPIB_PIN_DIO2  16
+#define GPIB_PIN_DIO3  17
+#define GPIB_PIN_DIO4  5
+#define GPIB_PIN_DIO5  13
+#define GPIB_PIN_DIO6  14
+#define GPIB_PIN_DIO7  27
+#define GPIB_PIN_DIO8  26
+#define GPIB_PIN_DAV   19
+#define GPIB_PIN_NRFD  21
+#define GPIB_PIN_NDAC  22
+#define GPIB_PIN_ATN   33
+#define GPIB_PIN_EOI   18
+#define GPIB_PIN_SRQ   32
+#define GPIB_PIN_IFC   23
+#define GPIB_PIN_REN   25
+#else
+#error "No pin mapping for this chip"
+#endif
 
 /* Control line bits, used as mask and as state (1 = asserted) */
 #define GPIB_CTRL_DAV   (1u << 0)

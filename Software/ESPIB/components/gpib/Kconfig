@@ -2,11 +2,13 @@ menu "GPIB"
 
     config GPIB_UART_BACKEND
         bool "Use the console in place of the bus"
+        depends on SOC_USB_SERIAL_JTAG_SUPPORTED
         default n
         help
             For tests without an instrument: data sent to the bus appears on
             the console, and what is typed there is received from the bus. Log
-            output is mixed in.
+            output is mixed in. Not for chips without a USB port: there the
+            terminal needs the console.
 
     config GPIB_OWN_ADDRESS
         int "GPIB address of the bridge"
