@@ -272,7 +272,7 @@
 		(layers "*.Cu" "*.Mask")
 		(uuid "4ebfd8f7-1d1d-4fbf-a8b7-d63fb63d23e9")
 	)
-	(pad "1" thru_hole oval
+	(pad "1" thru_hole rect
 		(at 2.035 -11.88)
 		(size 2.54 1.27)
 		(drill 0.8)

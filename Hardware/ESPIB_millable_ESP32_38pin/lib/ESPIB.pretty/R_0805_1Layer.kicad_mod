@@ -1,0 +1,100 @@
+(footprint "R_0805_1Layer"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Resistor 0805, hand soldering, 0.8 mm gap between the pads for a 0.5 mm milling cutter")
+	(property "Reference" "REF**"
+		(at 0 -1.85 0)
+		(layer "F.SilkS")
+		(uuid "740f2c70-1486-4175-a2bb-99804a6770af")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "R_0805_1Layer"
+		(at 0 1.85 0)
+		(layer "F.Fab")
+		(uuid "822927ed-92eb-4467-bca2-df4d1d33dc11")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "05fc8e5a-86f0-49e4-acb4-15ed18440df5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4dd7b30c-74fd-463d-8b1d-13c5c9befa19")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -1.75 -0.85)
+		(end 1.75 0.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "c9d19b0f-00a2-49cf-90ee-5761e002711a")
+	)
+	(fp_poly
+		(pts
+			(xy -1 -0.3125) (xy -0.6875 -0.625) (xy 1 -0.625) (xy 1 0.625) (xy -1 0.625)
+		)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "5b06ba28-f23e-45d3-a655-9c67971ffdd2")
+	)
+	(pad "1" smd rect
+		(at -1 0)
+		(size 1.2 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "5ee2f8f4-a8ef-4248-ae39-0984013808c3")
+	)
+	(pad "2" smd rect
+		(at 1 0)
+		(size 1.2 1.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "8a54d573-2962-478d-a275-a0dc57102a3f")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_0805_2012Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)
