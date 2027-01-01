@@ -1,6 +1,12 @@
 import { Bridge } from "./bridge.js";
 
-const ESPRESSIF = 0x303a;
+/* Native USB of the ESP32-S3, and the USB chips on boards with a classic ESP32 */
+const USB_VENDORS = [
+  0x303a,   /* Espressif */
+  0x10c4,   /* Silicon Labs CP210x */
+  0x1a86,   /* WCH CH34x, CH910x */
+  0x0403,   /* FTDI */
+];
 const CONNECT_MS = 30000;
 const FAILURES = 5;     /* the bridge retries by itself, so one failure means little */
 
@@ -33,7 +39,7 @@ async function run(action) {
     await action();
   } catch (err) {
     if (err.name === "NotFoundError") {
-      say("No port selected. Only the native USB port of the ESP32-S3 is listed, not the one labelled UART or COM.");
+      say("No port selected. On an ESP32-S3, use the native USB port, not the one labelled UART or COM.");
     } else if (err.name === "NetworkError" || err.name === "InvalidStateError") {
       say("The port could not be opened. Close the installer and any other program that uses it.", "bad");
     } else {
@@ -58,7 +64,9 @@ async function scan() {
 }
 
 async function connect() {
-  const port = await navigator.serial.requestPort({ filters: [{ usbVendorId: ESPRESSIF }] });
+  const port = await navigator.serial.requestPort({
+    filters: USB_VENDORS.map((usbVendorId) => ({ usbVendorId })),
+  });
 
   await bridge?.close();
   bridge = null;

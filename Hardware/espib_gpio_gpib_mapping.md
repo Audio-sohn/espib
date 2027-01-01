@@ -1,5 +1,7 @@
 # GPIO ↔ IEEE-488 Zuordnung
 
+## ESP32-S3 (Platine)
+
 Alle Leitungen mit 100 Ω Serienwiderstand.
 
 | Signal | IEEE-488 Pin | GPIO   | Widerstand | Gruppe     |
@@ -20,3 +22,27 @@ Alle Leitungen mit 100 Ω Serienwiderstand.
 | SRQ    | 10           | GPIO9  | R10        | Management |
 | IFC    | 9            | GPIO8  | R9         | Management |
 | REN    | 17           | GPIO21 | R16        | Management |
+
+## Klassischer ESP32 (Handverdrahtung)
+
+Noch nicht an echter Hardware getestet. Nur WROOM-Module: Auf WROVER-Modulen sind GPIO16 und GPIO17 mit dem PSRAM belegt.
+Nicht nutzbar sind GPIO6–11 (Flash) und GPIO34–39 (nur Eingang). GPIO0, 2, 12 und 15 werden beim Booten abgefragt und bleiben frei.
+
+| Signal | IEEE-488 Pin | GPIO   | Gruppe     |
+|--------|-------------:|--------|------------|
+| DIO1   | 1            | GPIO4  | Daten      |
+| DIO2   | 2            | GPIO16 | Daten      |
+| DIO3   | 3            | GPIO17 | Daten      |
+| DIO4   | 4            | GPIO5  | Daten      |
+| DIO5   | 13           | GPIO13 | Daten      |
+| DIO6   | 14           | GPIO14 | Daten      |
+| DIO7   | 15           | GPIO27 | Daten      |
+| DIO8   | 16           | GPIO26 | Daten      |
+| DAV    | 6            | GPIO19 | Handshake  |
+| NRFD   | 7            | GPIO21 | Handshake  |
+| NDAC   | 8            | GPIO22 | Handshake  |
+| ATN    | 11           | GPIO33 | Management |
+| EOI    | 5            | GPIO18 | Management |
+| SRQ    | 10           | GPIO32 | Management |
+| IFC    | 9            | GPIO23 | Management |
+| REN    | 17           | GPIO25 | Management |

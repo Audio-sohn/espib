@@ -35,7 +35,7 @@ export class Bridge {
           return version.match[1];
         }
       }
-      throw new Error("No answer from ESPIB. Is this the native USB port of the board, and is the firmware installed?");
+      throw new Error("No answer from ESPIB. Is the firmware installed? On an ESP32-S3, is this the native USB port?");
     } catch (err) {
       await this.close();
       throw err;

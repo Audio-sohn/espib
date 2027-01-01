@@ -1,0 +1,6 @@
+# Classic ESP32: added to sdkconfig.defaults
+
+# Static data is limited to about 176 KB here: 4 clients in place of 8
+CONFIG_ONC_RPC_MAX_WORKERS=4
+CONFIG_ONC_RPC_MAX_NET_CONNECTIONS=8
+CONFIG_VXI11_MAX_LINKS=56
