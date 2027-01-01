@@ -40,10 +40,10 @@
 #define GPIB_PIN_DIO2  16
 #define GPIB_PIN_DIO3  17
 #define GPIB_PIN_DIO4  5
-#define GPIB_PIN_DIO5  25
-#define GPIB_PIN_DIO6  26
+#define GPIB_PIN_DIO5  13
+#define GPIB_PIN_DIO6  14
 #define GPIB_PIN_DIO7  27
-#define GPIB_PIN_DIO8  14
+#define GPIB_PIN_DIO8  26
 #define GPIB_PIN_DAV   19
 #define GPIB_PIN_NRFD  21
 #define GPIB_PIN_NDAC  22
@@ -51,7 +51,7 @@
 #define GPIB_PIN_EOI   18
 #define GPIB_PIN_SRQ   32
 #define GPIB_PIN_IFC   23
-#define GPIB_PIN_REN   13
+#define GPIB_PIN_REN   25
 #else
 #error "No pin mapping for this chip"
 #endif

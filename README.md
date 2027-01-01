@@ -77,10 +77,10 @@ The firmware also runs on boards with the original ESP32, for example an ESP32-D
 | DIO2 | 16 | | NRFD | 21 |
 | DIO3 | 17 | | NDAC | 22 |
 | DIO4 | 5  | | ATN  | 33 |
-| DIO5 | 25 | | EOI  | 18 |
-| DIO6 | 26 | | SRQ  | 32 |
+| DIO5 | 13 | | EOI  | 18 |
+| DIO6 | 14 | | SRQ  | 32 |
 | DIO7 | 27 | | IFC  | 23 |
-| DIO8 | 14 | | REN  | 13 |
+| DIO8 | 26 | | REN  | 25 |
 
 WROVER modules do not work, they use GPIO 16 and 17 for their PSRAM.
 
