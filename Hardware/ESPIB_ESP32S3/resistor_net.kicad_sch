@@ -1660,7 +1660,7 @@
 			(uuid "0738798b-cd2c-429b-894d-bc4b5d2115a9")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R14")
 					(unit 1)
@@ -1763,7 +1763,7 @@
 			(uuid "672d9411-1bad-434d-b360-45c1b5bca7b9")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R12")
 					(unit 1)
@@ -1866,7 +1866,7 @@
 			(uuid "ef226f5d-fe8a-4874-8ee4-a050910542df")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R2")
 					(unit 1)
@@ -1969,7 +1969,7 @@
 			(uuid "384a20db-3d8e-405d-af23-a7ca181e766b")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R7")
 					(unit 1)
@@ -2072,7 +2072,7 @@
 			(uuid "446109d6-e607-441b-9f8c-95b550a07b54")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R9")
 					(unit 1)
@@ -2175,7 +2175,7 @@
 			(uuid "b46415e4-840c-457d-8258-99cbe4038638")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R4")
 					(unit 1)
@@ -2278,7 +2278,7 @@
 			(uuid "23f5d2c4-846d-41e6-a350-cb0dcedbcac0")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R8")
 					(unit 1)
@@ -2381,7 +2381,7 @@
 			(uuid "ef2489bb-ace9-43dd-87f5-b327b2ab879b")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R6")
 					(unit 1)
@@ -2484,7 +2484,7 @@
 			(uuid "cd3371e2-0467-43d0-bad2-ff7d15998c80")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R10")
 					(unit 1)
@@ -2587,7 +2587,7 @@
 			(uuid "a2c18cc6-d98b-485e-9f41-a58a768e7010")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R11")
 					(unit 1)
@@ -2690,7 +2690,7 @@
 			(uuid "c6e211df-3396-48b4-b09a-ae68439962cd")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R15")
 					(unit 1)
@@ -2793,7 +2793,7 @@
 			(uuid "7efc708d-0fef-4ec4-9808-2215674b8cad")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R3")
 					(unit 1)
@@ -2896,7 +2896,7 @@
 			(uuid "851cb138-d599-4c9a-8e89-aa8b189e846d")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R16")
 					(unit 1)
@@ -2999,7 +2999,7 @@
 			(uuid "df4c8488-7138-49a6-ad14-cf234a9bbe88")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R1")
 					(unit 1)
@@ -3102,7 +3102,7 @@
 			(uuid "de6a6d9c-a35f-47e1-9034-bbed461aa5c5")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R13")
 					(unit 1)
@@ -3205,7 +3205,7 @@
 			(uuid "c53695be-c33f-4764-85a1-f079b59bb83c")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/7eb8fb4f-872a-49d2-a1be-22006350cefa"
 					(reference "R5")
 					(unit 1)

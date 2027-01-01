@@ -35,7 +35,7 @@ Minimal, dirt-cheap GPIB (IEEE-488) to network and USB bridge. An ESP32-S3 with 
 | 16 | Series resistors 100 Ω | cents |
 | 1 | IEEE-488 connector (Centronics 24p) | 0–10 € |
 
-The KiCad project is in `Hardware/ESPIB`. [`Hardware/ESPIB_millable`](Hardware/ESPIB_millable) is a single-layer version that you can mill at home. `Hardware/ESPIP_testdummy` is a test board with bus termination and test points for a logic analyzer. The 3D model of the GPIB connector is not included, so KiCad shows the board without it. A printable case is in `Hardware/3dmodels/case`.
+The KiCad project is in `Hardware/ESPIB_ESP32S3`. [`Hardware/ESPIB_millable_ESP32S3`](Hardware/ESPIB_millable_ESP32S3) is a single-layer version that you can mill at home. `Hardware/ESPIP_testdummy` is a test board with bus termination and test points for a logic analyzer. The 3D model of the GPIB connector is not included, so KiCad shows the board without it. A printable case is in `Hardware/3dmodels/case`.
 
 ### Electrical approach (read this)
 

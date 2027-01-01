@@ -44,7 +44,7 @@
 			)
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
 					(page "5")
 				)
@@ -90,7 +90,7 @@
 			)
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
 					(page "2")
 				)
@@ -136,7 +136,7 @@
 			)
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
 					(page "4")
 				)
@@ -182,7 +182,7 @@
 			)
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
 					(page "3")
 				)

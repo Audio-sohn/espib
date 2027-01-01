@@ -2489,7 +2489,7 @@
 			(uuid "ce5786a8-9f4d-4cb7-98d8-9a29ff685dd8")
 		)
 		(instances
-			(project "ESPIB_millable"
+			(project "ESPIB_millable_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/96e7f328-75b1-4bbf-b993-952d2af32d22"
 					(reference "#PWR01")
 					(unit 1)
@@ -2635,7 +2635,7 @@
 			(uuid "d6ce8591-80b9-47bb-a123-0135646cb22e")
 		)
 		(instances
-			(project "ESPIB_millable"
+			(project "ESPIB_millable_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/96e7f328-75b1-4bbf-b993-952d2af32d22"
 					(reference "J1")
 					(unit 1)

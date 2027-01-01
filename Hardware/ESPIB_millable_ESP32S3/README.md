@@ -1,6 +1,6 @@
 # ESPIB, single-layer version for milling
 
-The same circuit as [`Hardware/ESPIB`](../ESPIB), laid out for a home-milled board: one copper layer and one wire link.
+The same circuit as [`Hardware/ESPIB_ESP32S3`](../ESPIB_ESP32S3), laid out for a home-milled board: one copper layer and one wire link.
 
 | | |
 |---|---|
@@ -23,9 +23,9 @@ The printed case in `Hardware/3dmodels/case` does not fit, this board is wider.
 
 | File | Content |
 |---|---|
-| `ESPIB_millable-F_Cu.gbr` | Copper |
-| `ESPIB_millable-Edge_Cuts.gbr` | Outline |
-| `ESPIB_millable.drl` | Holes |
+| `ESPIB_millable_ESP32S3-F_Cu.gbr` | Copper |
+| `ESPIB_millable_ESP32S3-Edge_Cuts.gbr` | Outline |
+| `ESPIB_millable_ESP32S3.drl` | Holes |
 | `millproject` | Settings for pcb2gcode |
 
 The board is milled, drilled and cut from the copper side. Do not mirror it.

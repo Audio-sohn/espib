@@ -1,0 +1,8 @@
+# The Gerber and drill files belong to the repository here, although the main .gitignore leaves them out.
+!*.gbr
+!*.drl
+
+# Output of pcb2gcode, only valid for one machine
+*.ngc
+*.nc
+*.svg

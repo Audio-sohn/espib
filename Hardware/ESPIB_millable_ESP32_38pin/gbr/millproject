@@ -5,10 +5,10 @@
 
 # You may want to uncomment and change those in local project files (or you
 # can specify them directly as command line arguments)
-front=ESPIB_millable-F_Cu.gbr
+front=ESPIB_millable_ESP32_38pin-F_Cu.gbr
 #back=board.back.gbr
-outline=ESPIB_millable-Edge_Cuts.gbr
-drill=ESPIB_millable.drl
+outline=ESPIB_millable_ESP32_38pin-Edge_Cuts.gbr
+drill=ESPIB_millable_ESP32_38pin.drl
 #preamble=preamble.ngc
 #preamble-text=preamble_text.txt
 #postamble=postamble.ngc

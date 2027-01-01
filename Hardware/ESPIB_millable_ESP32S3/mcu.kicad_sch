@@ -1866,7 +1866,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "ESPIB:ESP32-S3-DevKitC"
+		(property "Footprint" "ESPIB:ESP32-S3-DevKitC_1Layer"
 			(at 138.43 149.86 0)
 			(hide yes)
 			(show_name no)
@@ -2032,7 +2032,7 @@
 			(uuid "8c0b4cab-322a-442c-9949-1e822c0c18ae")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_millable_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/796bf7da-49a8-49b2-ae10-1a4f87305d79"
 					(reference "U1")
 					(unit 1)
@@ -2110,7 +2110,7 @@
 			(uuid "4fb51c51-dac7-4e0f-a132-7b46e91efa9f")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_millable_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/796bf7da-49a8-49b2-ae10-1a4f87305d79"
 					(reference "#PWR06")
 					(unit 1)
@@ -2188,7 +2188,7 @@
 			(uuid "133ed719-2684-4866-926d-14a1f63183c2")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_millable_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/796bf7da-49a8-49b2-ae10-1a4f87305d79"
 					(reference "#PWR08")
 					(unit 1)
@@ -2281,7 +2281,7 @@
 			(uuid "b7e8b7ad-719a-48b8-8d51-89c0a7504605")
 		)
 		(instances
-			(project "ESPIB"
+			(project "ESPIB_millable_ESP32S3"
 				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0/796bf7da-49a8-49b2-ae10-1a4f87305d79"
 					(reference "#PWR07")
 					(unit 1)
