@@ -1,0 +1,198 @@
+(kicad_sch
+	(version 20260306)
+	(generator "eeschema")
+	(generator_version "10.0")
+	(uuid "057bbbdb-b34c-49d6-b0ce-7f74bae45cc0")
+	(paper "A4")
+	(lib_symbols)
+	(sheet
+		(at 123.698 36.576)
+		(size 35.052 33.528)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "36acc2e0-f190-455a-89fc-97c3d6c19e3d")
+		(property "Sheetname" "wiring_reference"
+			(at 123.698 35.8644 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "wiring_reference.kicad_sch"
+			(at 123.698 70.6886 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ESPIB_ESP32S3"
+				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
+					(page "5")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 36.83 32.766)
+		(size 45.212 43.434)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "796bf7da-49a8-49b2-ae10-1a4f87305d79")
+		(property "Sheetname" "mcu"
+			(at 36.83 32.0544 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "mcu.kicad_sch"
+			(at 36.83 76.7846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ESPIB_ESP32S3"
+				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
+					(page "2")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 192.024 51.054)
+		(size 34.798 34.544)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "7eb8fb4f-872a-49d2-a1be-22006350cefa")
+		(property "Sheetname" "resistor_net"
+			(at 192.024 50.3424 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "resistor_net.kicad_sch"
+			(at 192.024 86.1826 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ESPIB_ESP32S3"
+				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
+					(page "4")
+				)
+			)
+		)
+	)
+	(sheet
+		(at 112.014 91.948)
+		(size 45.974 50.292)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "96e7f328-75b1-4bbf-b993-952d2af32d22")
+		(property "Sheetname" "connector"
+			(at 112.014 91.2364 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "connector.kicad_sch"
+			(at 112.014 142.8246 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "ESPIB_ESP32S3"
+				(path "/057bbbdb-b34c-49d6-b0ce-7f74bae45cc0"
+					(page "3")
+				)
+			)
+		)
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)
