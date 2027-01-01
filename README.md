@@ -10,7 +10,7 @@ Minimal, dirt-cheap GPIB (IEEE-488) to network and USB bridge. An ESP32-S3 with 
 
 ## Quick start
 
-1. Get an ESP32-S3 DevKitC with 4 MB flash or more.
+1. Get an ESP32-S3 DevKitC with 4 MB flash or more. A [classic ESP32](#classic-esp32) works with restrictions.
 2. Install the firmware and set up Wi-Fi in the browser: **[ESPIB installer](https://audio-sohn.github.io/espib/)**. Needs a browser with Web Serial, for example Chrome or Edge on a computer.
 3. Build the adapter (see [Hardware](#hardware)), plug in the instrument and use it with [PyVISA](#usage).
 
@@ -65,33 +65,60 @@ Fixed and tested on the PCB.
 
 All GPIB grounds → GND. Connector pins and resistors are listed in [espib_gpio_gpib_mapping.md](Hardware/espib_gpio_gpib_mapping.md); the firmware table is in `Software/ESPIB/components/gpib/private_include/gpib_hal.h`.
 
+### Classic ESP32
+
+> Builds and runs in the emulator, not yet tested on a real board or bus.
+
+The firmware also runs on boards with the original ESP32, for example an ESP32-DevKitC with a WROOM-32 module. They do not fit the PCB, so wire them by hand, with the same 100 Ω resistors. The pins are different:
+
+| GPIB | GPIO | | GPIB | GPIO |
+|------|------|-|------|------|
+| DIO1 | 4  | | DAV  | 19 |
+| DIO2 | 16 | | NRFD | 21 |
+| DIO3 | 17 | | NDAC | 22 |
+| DIO4 | 5  | | ATN  | 33 |
+| DIO5 | 25 | | EOI  | 18 |
+| DIO6 | 26 | | SRQ  | 32 |
+| DIO7 | 27 | | IFC  | 23 |
+| DIO8 | 14 | | REN  | 13 |
+
+WROVER modules do not work, they use GPIO 16 and 17 for their PSRAM.
+
+This chip has no USB port of its own. The terminal runs over UART0 and the USB chip on the board (CP210x, CH340, ...), with the same commands but these differences:
+
+- The port is usually called `/dev/ttyUSB0`, the speed is 115200 baud.
+- No flow control: data can get lost if the computer sends more than 4 KB at once to a slow instrument. Replies are not affected.
+- Opening the port can restart the board, which resets the `++` settings. Programs should wait about a second after that.
+- Boot messages appear in the terminal.
+- 4 network clients at the same time in place of 8, because there is less RAM.
+
 ## Firmware
 
-- **ESP-IDF** v6.1, no Arduino. Target: **ESP32-S3**.
+- **ESP-IDF** v6.1, no Arduino. Targets: **ESP32-S3** (default) and the classic **ESP32**.
 - The bus handshake is fully asynchronous, so bit-banging is fine and timing-uncritical.
 - Structure: one task owns the bus, one worker task per TCP connection, one for the USB terminal, separate handling of abort and SRQ. Details are in the [roadmap](Software/ESPIB/components/onc_rpc/ESP32_ONC_RPC_Roadmap.md).
 
 ### Install a release
 
-The [installer](https://audio-sohn.github.io/espib/) always has the latest release. Without it: download the ZIP file from the [releases](https://github.com/Audio-sohn/espib/releases), unpack it, and run this in its directory:
+The [installer](https://audio-sohn.github.io/espib/) always has the latest release. Without it: download the ZIP file from the [releases](https://github.com/Audio-sohn/espib/releases), unpack it, and run this in the directory of your chip, `esp32s3` or `esp32`:
 
 ```sh
-esptool --chip esp32s3 write-flash @flash_args
+esptool write-flash @flash_args
 ```
 
 ### Build & flash
 
 ```sh
 cd Software/ESPIB
-idf.py set-target esp32s3
+idf.py set-target esp32s3     # or esp32
 idf.py flash
 ```
 
 Options in `menuconfig` for tests:
 
-- *GPIB → Use the console in place of the bus*: written data appears on UART0, and a line typed there is the instrument's answer.
+- *GPIB → Use the console in place of the bus* (ESP32-S3 only): written data appears on UART0, and a line typed there is the instrument's answer.
 - *GPIB → Command to drive single lines*: adds `++lines` to the terminal, needed by `tools/bench/bench.py`.
-- *Terminal → Terminal on the console UART instead of USB*: for boards whose USB port is connected to a UART bridge.
+- *Terminal → Terminal on the console UART instead of USB*: for boards whose USB port is connected to a UART bridge. Always on with the classic ESP32.
 
 ### Wi-Fi setup
 
@@ -123,7 +150,7 @@ git push origin v1.0.0
 GitHub Actions builds the firmware, creates the release and updates the installer page. Changes to the page alone go online by starting the *Pages* workflow by hand. To try the page locally (Web Serial works on `localhost`):
 
 ```sh
-python3 tools/release/pack.py Software/ESPIB/build test firmware.zip
+python3 tools/release/pack.py test firmware.zip Software/ESPIB/build     # one or more build directories
 web/build.sh firmware.zip
 python3 -m http.server -d web/_site
 ```
@@ -198,6 +225,7 @@ USB and network clients can be used at the same time and respect each other's lo
 - [x] `device_docmd`: direct bus control
 - [x] USB terminal with Prologix commands
 - [x] Wi-Fi setup in the USB terminal
+- [ ] Classic ESP32 on a real board and bus
 
 ## License
 

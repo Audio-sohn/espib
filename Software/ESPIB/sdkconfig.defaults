@@ -1,5 +1,7 @@
-# Smallest common module. Works on modules with more flash too, the rest stays unused.
+# Default target. The classic ESP32 has additional settings in sdkconfig.defaults.esp32.
 CONFIG_IDF_TARGET="esp32s3"
+
+# Smallest common module. Works on modules with more flash too, the rest stays unused.
 CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
 
 # RPC server: 8 clients with core, abort and interrupt channel plus listeners

@@ -21,9 +21,13 @@ jobs:
         env:
           VERSION: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
         run: |
-          docker run --rm -v "$PWD:/project" -w /project/Software/ESPIB espressif/idf:v6.1 \
-            idf.py -DPROJECT_VER="${VERSION:0:31}" build
-          python3 tools/release/pack.py Software/ESPIB/build "$VERSION" espib-firmware.zip
+          for chip in esp32s3 esp32; do
+            docker run --rm -v "$PWD:/project" -w /project/Software/ESPIB espressif/idf:v6.1 \
+              idf.py -B build/$chip -DSDKCONFIG=build/$chip/sdkconfig -DIDF_TARGET=$chip \
+                -DPROJECT_VER="${VERSION:0:31}" build
+          done
+          python3 tools/release/pack.py "$VERSION" espib-firmware.zip \
+            Software/ESPIB/build/esp32s3 Software/ESPIB/build/esp32
       - uses: actions/upload-artifact@v7
         with:
           name: firmware

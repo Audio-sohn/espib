@@ -1,11 +1,13 @@
 menu "Terminal"
 
     config TERMINAL_UART
-        bool "Terminal on the console UART instead of USB"
+        bool "Terminal on the console UART instead of USB" if SOC_USB_SERIAL_JTAG_SUPPORTED
         depends on !GPIB_UART_BACKEND
+        default y if !SOC_USB_SERIAL_JTAG_SUPPORTED
         default n
         help
-            For boards whose USB port is connected to a UART bridge. There is
+            For boards whose USB port is connected to a UART bridge. Always on
+            for chips without a USB port, such as the classic ESP32. There is
             no flow control: the bus must be faster than the serial port. Log
             output is off unless ++log 1 is set.
 

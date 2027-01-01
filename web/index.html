@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ESPIB installer</title>
-<meta name="description" content="Install the ESPIB GPIB bridge firmware on an ESP32-S3 from the browser">
+<meta name="description" content="Install the ESPIB GPIB bridge firmware on an ESP32-S3 or ESP32 from the browser">
 <meta name="theme-color" content="#000000">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
@@ -75,10 +75,11 @@
 <main>
   <section>
     <h2>Plug in the board</h2>
-    <p>You need an <b>ESP32-S3 DevKitC</b> with 4 MB flash or more. Unplug the instrument for now.</p>
+    <p>You need an <b>ESP32-S3 DevKitC</b> with 4 MB flash or more. A board with a classic <b>ESP32</b> works too, but has other pins and does not fit the ESPIB circuit board. The installer detects the chip. Unplug the instrument for now.</p>
     <div class="hint">
-      <p><b>Use the native USB port of the ESP32-S3.</b> Most boards have two ports: take the one labelled <b>USB</b>, not <b>UART</b> or <b>COM</b>. Wi-Fi setup and the USB terminal only work there.</p>
+      <p><b>ESP32-S3: use the native USB port.</b> Most boards have two ports: take the one labelled <b>USB</b>, not <b>UART</b> or <b>COM</b>. Wi-Fi setup and the USB terminal only work there.</p>
       <p>No labels? In the browser's port list the right one is called <i>USB JTAG/serial debug unit</i>. Names like CP210x, CH34x or <i>USB Single Serial</i> belong to the other port.</p>
+      <p><b>Classic ESP32:</b> there is only one port, and it has one of these names.</p>
     </div>
   </section>
 
