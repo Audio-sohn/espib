@@ -35,7 +35,7 @@ Minimal, dirt-cheap GPIB (IEEE-488) to network and USB bridge. An ESP32-S3 with 
 | 16 | Series resistors 100 Ω | cents |
 | 1 | IEEE-488 connector (Centronics 24p) | 0–10 € |
 
-The KiCad project is in `Hardware/ESPIB_ESP32S3`. [`Hardware/ESPIB_millable_ESP32S3`](Hardware/ESPIB_millable_ESP32S3) is a single-layer version that you can mill at home. `Hardware/ESPIP_testdummy` is a test board with bus termination and test points for a logic analyzer. The 3D model of the GPIB connector is not included, so KiCad shows the board without it. A printable case is in `Hardware/3dmodels/case`.
+The KiCad project is in `Hardware/ESPIB_ESP32S3`. [`Hardware/ESPIB_millable_ESP32S3`](Hardware/ESPIB_millable_ESP32S3) is a single-layer version that you can mill at home. There are also two [single-layer boards for the classic ESP32](#classic-esp32). `Hardware/ESPIP_testdummy` is a test board with bus termination and test points for a logic analyzer. The 3D model of the GPIB connector is not included, so KiCad shows the board without it. A printable case is in `Hardware/3dmodels/case`.
 
 ### Electrical approach (read this)
 
@@ -67,9 +67,18 @@ All GPIB grounds → GND. Connector pins and resistors are listed in [espib_gpio
 
 ### Classic ESP32
 
-> Builds and runs in the emulator, not yet tested on a real board or bus.
+> **Testers wanted.** The firmware builds and runs in the emulator, the boards pass the design checks. Neither has been tested on real hardware yet.
 
-The firmware also runs on boards with the original ESP32, for example an ESP32-DevKitC with a WROOM-32 module. They do not fit the PCB, so wire them by hand, with the same 100 Ω resistors. The pins are different:
+The firmware also runs on boards with the original ESP32 and a WROOM-32 module. They do not fit the ESP32-S3 PCB, but have their own single-layer boards:
+
+| DevKit | Board |
+|--------|-------|
+| 38 pins, ESP32-DevKitC V4 and compatible | [`Hardware/ESPIB_millable_ESP32_38pin`](Hardware/ESPIB_millable_ESP32_38pin) |
+| 30 pins, ESP32 DevKit V1 and compatible | [`Hardware/ESPIB_millable_ESP32_30pin`](Hardware/ESPIB_millable_ESP32_30pin) |
+
+**Measure your DevKit first:** the two pin rows must be 25.4 mm apart, from centre to centre. There are copies with other distances.
+
+You can also wire it by hand, with the same 100 Ω resistors. The pins are different from the ESP32-S3:
 
 | GPIB | GPIO | | GPIB | GPIO |
 |------|------|-|------|------|
@@ -83,6 +92,10 @@ The firmware also runs on boards with the original ESP32, for example an ESP32-D
 | DIO8 | 26 | | REN  | 25 |
 
 WROVER modules do not work, they use GPIO 16 and 17 for their PSRAM.
+
+Release v1.0.0 and the installer page have no firmware for this chip yet. Until the next release, [build it yourself](#build--flash) with `idf.py set-target esp32`.
+
+Does it work, or not? Please open an [issue](https://github.com/Audio-sohn/espib/issues) with your DevKit, the instrument, and what you tried: Wi-Fi, USB terminal, writing, reading, serial poll, SRQ.
 
 This chip has no USB port of its own. The terminal runs over UART0 and the USB chip on the board (CP210x, CH340, ...), with the same commands but these differences:
 
